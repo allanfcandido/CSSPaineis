@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap');
+@import url('https://use.fontawesome.com/releases/v6.7.0/css/all.css');
+
+/* Aplicação global da fonte Figtree para objetos Qlik Sense, exceto ícones */
+.qv-object *:not(.lui-icon):not(#42d8292b-c65b-40c1-82b2-d8093a6e3bd3_content) {
+  font-family: 'Figtree' !important;
+}
+
+/* Estilo base para cada item KPI individual */
+.qv-object-qsstatistic {
+  background-color: #ffffff !important;
+  /* Manter overflow: hidden é crucial aqui, pois o card provavelmente tem altura fixa. */
+  /* O line-clamp abaixo trabalhará em conjunto com isso para truncar o texto. */
+  overflow: hidden !important; 
+  display: flex;
+  flex-direction: column; /* Organiza label e value em coluna */
+  justify-content: center; /* Centraliza verticalmente o conteúdo */
+  align-items: center; /* Centraliza horizontalmente o conteúdo */
+  text-align: center; /* Garante que o texto dentro seja centralizado */
+  min-height: 50px; /* Adicione um min-height para garantir que o card não desapareça com conteúdo muito curto */
+  /* Não definir 'height: auto' aqui, pois a altura é controlada externamente ou é fixa. */
+}
+
+/* Esconde o cabeçalho do objeto Multi-KPI */
+article.qv-object-qlik-multi-kpi .qv-object-header {
+  display: none !important;
+}
+
+/* Estilos para os rótulos (labels) dos KPIs */
+.qv-object-qsstatistic .label * {
+  /* Tamanho de fonte dinâmico: mínimo de 8px, preferencialmente 2vw, e máximo de 20px */
+  /* Este clamp garantirá que a fonte se adapte o máximo possível antes de ser truncada */
+  font-size: clamp(8px, 2vw, 20px) !important;
+  line-height: 1.2em !important; /* Ajuste a altura da linha para melhor legibilidade */
+  font-weight: 400;
+  font-family: 'Figtree';
+  padding: 2px;
+  color: #154F88 !important;
+  background-color: #ffffff !important;
+
+  /* Essas propriedades garantem que o texto quebre linhas */
+  white-space: normal !important;
+  word-break: break-word !important;
+  
+  /* --- SOLUÇÃO PARA TRUNCAR O TEXTO COM RETICÊNCIAS (LINE-CLAMP) --- */
+  display: -webkit-box !important;
+  /* Ajuste este valor (2, 3, etc.) conforme quantas linhas você quer exibir antes de truncar */
+  -webkit-line-clamp: 2 !important; 
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important; /* Essencial para que o -webkit-line-clamp funcione */
+  text-overflow: ellipsis !important; /* Adiciona reticências (...) ao final do texto truncado */
+  max-width: 100% !important; /* Garante que o texto use a largura disponível */
+}
+
+/* Estilos para os valores dos KPIs */
+.qv-object-qsstatistic .value * {
+  /* Tamanho de fonte dinâmico: mínimo de 8px, preferencialmente 2vw, e máximo de 20px */
+  font-size: clamp(8px, 2vw, 20px) !important;
+  line-height: 1.2em !important;
+  font-family: 'Figtree';
+  padding: 2px;
+  color: #4D5053 !important;
+  background-color: #ffffff !important;
+
+  white-space: normal !important;
+  word-break: break-word !important;
+
+  /* --- SOLUÇÃO PARA TRUNCAR O TEXTO COM RETICÊNCIAS (LINE-CLAMP) --- */
+  display: -webkit-box !important;
+  /* Geralmente o valor é uma única linha. Ajuste se precisar de mais. */
+  -webkit-line-clamp: 1 !important; 
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+}
+
+/* Estilo para o contêiner principal do Multi-KPI (mantido como está) */
+article.qv-object-qlik-multi-kpi {
+    border-radius: 15px !important; 
+    border: 1px solid white !important;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);  
+    transition: all 0.3s ease-in-out; 
+    overflow: hidden; /* Isso também contribui para o problema de corte se a altura for fixa. */
+    padding: 0px; 
+    background-color: #ffffff !important;
+}
+
+/* Estilo para o canvas do mapa Idevio (mantido como está) */
+.idevio-map-canvas {
+background-color: rgba(0, 0, 0, 0) !important;
+}
+
+/* Efeito hover para o contêiner Multi-KPI */
+article.qv-object-qlik-multi-kpi:hover {   
+     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25); 
+    transform: translateY(-3px) !important; 
+} 
+
+/* Estilos dos ícones (mantidos como estão) */
+div.value--icon--wrapper i {
+     font-size: 1em !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+}
+
+div.value--icon--wrapper i::before {
+    font-size: 1em !important;  
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0px !important;
+    margin: 0 !important;
+    display: inline-block !important;
+    font-family: "Font Awesome 6 Free" !important;
+    text-align: center !important;
+    text-rendering: optimizelegibility !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    -o-font-smoothing: antialiased !important;  
+}
+div.value--icon--wrapper i.fas.fa-money-bill-wave::before {
+    content: "\f53a" !important;
+    font-weight: 600 !important; 
+}
